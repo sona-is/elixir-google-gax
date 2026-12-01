@@ -48,3 +48,15 @@ Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_do
 and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
 be found at [https://hexdocs.pm/google_gax](https://hexdocs.pm/google_gax).
 
+## Sona fork
+
+Fork of the `google_gax` 0.4.1 Hex package with only the changes needed for
+Tesla >= 1.18.3:
+
+- `Tesla.Middleware.DecompressResponse` gets the now-required `:max_body_size`
+  (`config :google_gax, :max_decompressed_body_size, bytes`, default 256 MiB).
+  The value is read when the client library using `GoogleApi.Gax.Connection`
+  is compiled, so recompile that dependency after changing it.
+- Multipart part names are converted to strings before
+  `Tesla.Multipart.add_field/4` and `Tesla.Multipart.add_file/3`, which now
+  reject atom names.
